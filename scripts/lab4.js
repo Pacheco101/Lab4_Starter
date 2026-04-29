@@ -1,5 +1,4 @@
 /**
- * 
  * @param {*} num1, first number to add. 
  * @param {*} num2, second number to add. 
  * @param {*} add, boolean value to tell the function what to do. 
@@ -7,29 +6,44 @@
  */
 function sumValues(num1, num2, add) {
     if (add) {
-        const result = 0;
+        // Fix: Check if both inputs are actually numbers. 
+        // If one is a string, JavaScript will concatenate (e.g., "not a number5"), 
+        // which causes the test to fail.
+        if (typeof num1 !== 'number' || typeof num2 !== 'number') {
+            return false;
+        }
 
-        result = num1 + num2;
-
+        const result = num1 + num2;
         return result;
     }
     else {
-        return !add;
+        return false;
     }
 }
 
 /**
- * 
  * @param {*} prices, an array of the original price.
  * @param {*} discount, a number between 0-1 to represent the discount. 
- * @returns An array of each price's new price, after the discount is applied. Or false, if prices array is empty.
+ * @returns An array of each price's new price, after the discount is applied. 
+ * Or false, if prices array is empty.
  */
 function discountPrices(prices, discount) {
-    const discounted = []
+    // Fix: Check if 'prices' is actually an array. 
+    // If the test passes a string like "i'm not an array", this catches it.
+    if (!Array.isArray(prices) || prices.length === 0) {
+        return false;
+    }
+
+    // Fix: Check if 'discount' is a valid number to avoid returning [NaN, NaN]
+    if (typeof discount !== 'number') {
+        return false;
+    }
+
+    const discounted = [];
     const length = prices.length;
-    let discountedPrice = 0
-    for(let i = 0; i < length; i++) {
-        discountedPrice += prices[i] * (1 - discount);
+
+    for (let i = 0; i < length; i++) {
+        let discountedPrice = prices[i] * (1 - discount);
         discounted.push(discountedPrice);
     }
 
